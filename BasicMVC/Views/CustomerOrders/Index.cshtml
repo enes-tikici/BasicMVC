@@ -1,0 +1,32 @@
+﻿@model BasicMVC.Models.CustomerOrderViewModel
+
+<h1>Müşteri Bilgileri</h1>
+<ul>
+    <li><strong>Ad:</strong> @Model.Customer.Id</li>
+    <li><strong>Ad:</strong> @Model.Customer.FirstName</li>
+    <li><strong>Ad:</strong> @Model.Customer.LastName</li>
+    <li><strong>Ad:</strong> @Model.Customer.Email</li>
+</ul>
+
+<h1>Sipariş Bilgileri</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Sipariş ID</th>
+            <th>Ürün Adı</th>
+            <th>Adet</th>
+            <th>Fiyat</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.ProductName</td>
+                <td>@order.Price</td>
+                <td>@order.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
